@@ -1,8 +1,7 @@
 const MilkdownControl = createClass({
   handleInput: function(e) {
-    console.log('event.detail', e.detail)
-    console.log('event', e)
-    this.props.onInput(e.detail.markdown);
+    console.log('event', e.nativeEvent)
+    this.props.onInput(e.nativeEvent.detail.markdown);
   },
 
   render: function() {
