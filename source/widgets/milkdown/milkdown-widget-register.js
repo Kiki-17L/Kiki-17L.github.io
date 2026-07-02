@@ -1,7 +1,7 @@
 const MilkdownControl = createClass({
-  handleChange: function(e) {
-    console.log('MilkdownControl handleChange', e.detail.markdown)
-    this.props.onChange(e.detail.markdown);
+  handleInput: function(e) {
+    console.log('MilkdownControl handleInput', e.detail.markdown)
+    this.props.onInput(e.detail.markdown);
   },
 
   render: function() {
@@ -10,11 +10,11 @@ const MilkdownControl = createClass({
       id: this.props.forID,
       className: this.props.classNameWrapper,
       value: value ? value : '',
-      onChange: this.handleChange,
+      onInput: this.handleInput,
       ref: (el) => {
         if (!el || this._editor) return
         this._editor = window.initMilkdown(el, value || '')
-        this._editor.onChange?.(this.handleChange)
+        this._editor.onInput?.(this.handleInput)
       }
     });
   },
